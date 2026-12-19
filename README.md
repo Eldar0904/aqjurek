@@ -19,7 +19,7 @@ The whole app is one file, `index.html`. It is published as a Claude artifact an
 
 ## Landing page and social kit
 
-- `docs/index.html` — public landing page in Kazakh and Russian (Қаз / Рус switch, `?lang=ru` also works). Published to https://eldar0904.github.io/aqjurek/ by `.github/workflows/pages.yml` on every push that changes `docs/`, once **Settings → Pages → Source** is set to **GitHub Actions**. A copy also runs at https://eldar0904.github.io/nannies/ from the Eldar0904.github.io repository (`public/nannies/`); update or retire it when this one is live.
+- `docs/index.html` — public landing page in Kazakh and Russian (Қаз / Рус switch, `?lang=ru` also works). Live at https://eldar0904.github.io/aqjurek/, published by `.github/workflows/pages.yml` on every push that changes `docs/`. An older copy at https://eldar0904.github.io/nannies/ (`public/nannies/` in the Eldar0904.github.io repository) now redirects here.
 - `docs/socials/` — feed posts for families and for nannies (1080×1350), a Story (1080×1920), each in Kazakh and Russian, plus `og-image.png` (1200×630) and `captions.txt` (captions, alt text, posting notes). Nothing has been posted.
 - `socials-src/` — the template and script that render the images: `node socials-src/render.js` (needs Playwright).
 

@@ -10,7 +10,7 @@ FILES
 - og-image.png — 1200×630 link preview for the landing page
 
 LINK FOR POSTS
-The landing page: https://eldar0904.github.io/nannies/
+The landing page: https://eldar0904.github.io/aqjurek/
 (Open the catalog itself only by invitation during the pilot.)
 
 ────────────────────────
