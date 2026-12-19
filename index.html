@@ -9,9 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#071a22);--ink:light-dark(#0d2530,#e9f6fa);--mute:light-dark(#4b6470,#9fbdc8);
---sky:light-dark(#00a3c4,#0a5f74);--gold:#fec50c;--goldink:#3a2c00;
---card:light-dark(#f1fafc,#0d2a35);--line:light-dark(#cfe7ee,#1d4352);--field:light-dark(#ffffff,#0a222c);--err:light-dark(#b3261e,#ff8a80)}
+--bg:light-dark(#ffffff,#1a1226);--ink:light-dark(#2a1e3f,#f6eef8);--mute:light-dark(#6b5d73,#c3b5cc);
+--sky:light-dark(#ff6b4a,#9c3520);--onsky:light-dark(#2a1e3f,#fff6ee);--gold:#ffc23c;--goldink:#2a1e3f;--mint:#22b8a7;
+--card:light-dark(#fff6ee,#251a33);--line:light-dark(#f6dccb,#44345a);--field:light-dark(#ffffff,#1f1530);--err:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -22,24 +22,24 @@ h1,h2,h3{font-family:Montserrat,Manrope,sans-serif;line-height:1.05;margin:0}
 button,select,input,textarea{font:inherit;font-size:16px}
 button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 18px;font-weight:700}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.pri{background:var(--gold);color:var(--goldink)}
+.pri{background:light-dark(#2a1e3f,#ffc23c);color:light-dark(#fff,#2a1e3f)}
 .sec{background:transparent;color:inherit;border:2px solid currentColor}
 .ghost{background:transparent;color:var(--mute);padding:0 10px}
 
-header.band{background:var(--sky);color:#fff;position:relative;overflow:hidden;padding-bottom:0}
+header.band{background:var(--sky);color:var(--onsky);position:relative;overflow:hidden;padding-bottom:0}
 .lng{display:flex;justify-content:flex-end;gap:4px;max-width:1240px;margin:0 auto 12px}
-.lng button{background:transparent;color:#fff;border:2px solid #ffffff80;min-width:56px;padding:0 12px}
-.lng button[aria-pressed=true]{background:#fff;color:#006f86;border-color:#fff}
+.lng button{background:transparent;color:var(--onsky);border:2px solid currentColor;min-width:56px;padding:0 12px}
+.lng button[aria-pressed=true]{background:#2a1e3f;color:#fff;border-color:#2a1e3f}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end}
-.hero h1{font-size:clamp(30px,4.6vw,50px);color:#fff}
+.hero h1{font-size:clamp(30px,4.6vw,50px);color:var(--onsky)}
 .brand{display:flex;align-items:center;gap:14px}.hero .brand svg{flex:none;width:1.25em;height:1.25em;border-radius:.28em;box-shadow:0 0 0 2px #ffffff55}
-.hero p{max-width:34em;font-size:17px;margin:14px 0 22px;color:#eafaff}
+.hero p{max-width:34em;font-size:17px;margin:14px 0 22px;color:var(--onsky)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:clamp(24px,4vw,48px)}
-.hero .sec{color:#fff}
+.hero .sec{color:var(--onsky)}
 .hero svg{width:100%;height:auto;display:block}
-.stats{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:18px;color:#fff}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:18px;color:var(--onsky)}
 .stats b{display:block;font:700 30px/1 Montserrat,sans-serif}
-.stats span{font-size:14px;color:#dff6fb}
+.stats span{font-size:14px;color:var(--onsky)}
 @media(max-width:700px){.hero{grid-template-columns:1fr}.hero svg{max-height:170px}}
 
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;align-items:end;margin-bottom:22px}
@@ -60,10 +60,10 @@ textarea{min-height:110px;resize:vertical}
 .rate small{display:block;font:500 13px Manrope,sans-serif;color:var(--mute)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
 .tags li{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
-.tags li.l{background:var(--sky);color:#fff;border-color:transparent}
+.tags li.l{background:var(--gold);color:var(--goldink);border-color:transparent}
 .about{margin:0;white-space:pre-line;overflow-wrap:anywhere}
 .contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
-.contact a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--sky);color:#fff;font-weight:700;text-decoration:none}
+.contact a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--sky);color:var(--onsky);font-weight:700;text-decoration:none}
 .contact .num{align-self:center;font-weight:700;margin-right:auto}
 .meta{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
 .mine{border-color:var(--gold)}
@@ -71,7 +71,7 @@ textarea{min-height:110px;resize:vertical}
 .empty h3{font-size:22px;margin-bottom:8px}
 .empty p{max-width:32em;margin:0 auto 18px;color:var(--mute)}
 #note{font-size:14px;color:var(--mute);margin-top:18px}
-footer.band{background:var(--sky);color:#eafaff;font-size:14px}
+footer.band{background:#2a1e3f;color:#eee6f3;font-size:14px}
 footer p{margin:0 0 6px;max-width:70ch}
 
 dialog{width:min(640px,calc(100% - 24px));max-height:calc(100% - 24px);border:0;border-radius:20px;padding:0;background:var(--bg);color:var(--ink)}
@@ -101,7 +101,7 @@ legend{font-size:14px;font-weight:700;color:var(--mute);margin-bottom:4px;paddin
  </div>
  <div class="wrap hero">
   <div>
-   <h1 class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#00a3c4"/><circle cx="80" cy="20" r="8.5" fill="#fec50c"/><g transform="translate(14 16) scale(.72)"><path d="M50 86 C31 71 12 57 12 38 C12 24 22 15 32 15 C42 15 48 23 48 32 C48 40 41 45 35 41 C30 38 31 31 36 30" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 86 C31 71 12 57 12 38 C12 24 22 15 32 15 C42 15 48 23 48 32 C48 40 41 45 35 41 C30 38 31 31 36 30" transform="translate(100 0) scale(-1 1)" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span data-t="h1">Ақжүрек</span></h1>
+   <h1 class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#fff6ee"/><g transform="translate(9 2) scale(.94)"><path d="M44 69 C38 76 50 80 46 86 C43 91 51 94 56 95" fill="none" stroke="#2a1e3f" stroke-width="2.6" stroke-linecap="round"/><path d="M76 44 C79 56 66 62 68 72 C70 82 60 88 56 95" fill="none" stroke="#2a1e3f" stroke-width="2.6" stroke-linecap="round"/><path d="M44 66 C26 54 16 44 16 32 C16 22 24 16 32 16 C38 16 42 20 44 24 C46 20 50 16 56 16 C64 16 72 22 72 32 C72 44 62 54 44 66Z" fill="#ff6b4a"/><path d="M41 65 L47 65 L44 70Z" fill="#ff6b4a"/><ellipse cx="27" cy="29" rx="3.5" ry="6.5" transform="rotate(30 27 29)" fill="#fff" opacity=".75"/><circle cx="76" cy="30" r="12.5" fill="#ffc23c"/><path d="M73.5 42 L78.5 42 L76 46Z" fill="#ffc23c"/><ellipse cx="71.5" cy="25" rx="2.5" ry="4.2" transform="rotate(30 71.5 25)" fill="#fff" opacity=".75"/><circle cx="56" cy="95" r="3" fill="#22b8a7"/></g></svg><span data-t="h1">Ақжүрек</span></h1>
    <p data-t="lead">Тек Қазақстанда жұмыс істейтін бала күтушілер: сәбилерден бастауыш сынып оқушыларына дейін. Қала, тіл, баланың жасы және қажет көмек бойынша іріктеп, күтушімен тікелей байланысыңыз.</p>
    <div class="stats" id="stats"></div>
    <div class="acts">
@@ -111,25 +111,25 @@ legend{font-size:14px;font-weight:700;color:var(--mute);margin-bottom:4px;paddin
   </div>
   <svg viewBox="0 0 520 300" role="img" id="art" aria-label="Тау мен дала үстінде күтуші мен екі бала">
    <defs>
-    <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9fbff"/><stop offset="1" stop-color="#9fe2ef"/></linearGradient>
-    <linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3dcae"/><stop offset="1" stop-color="#9cc48c"/></linearGradient>
+    <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6ee"/><stop offset="1" stop-color="#ffd0bd"/></linearGradient>
+    <linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7e6d8"/><stop offset="1" stop-color="#6fd0bf"/></linearGradient>
    </defs>
-   <g fill="#fec50c" opacity=".35">
+   <g fill="#ffc23c" opacity=".35">
     <path d="M330 120 l-6-70 12 0z"/><path d="M330 120 l46-52 8 9z"/><path d="M330 120 l68-4 0 12z"/><path d="M330 120 l-46-52 -8 9z"/><path d="M330 120 l-68-4 0 12z"/>
    </g>
-   <circle cx="330" cy="120" r="48" fill="#fec50c"/>
-   <path d="M0 230 L70 150 L110 185 L180 95 L235 160 L270 130 L340 200 L400 120 L470 175 L520 140 L520 300 L0 300Z" fill="#7fd6e8"/>
+   <circle cx="330" cy="120" r="48" fill="#ffc23c"/>
+   <path d="M0 230 L70 150 L110 185 L180 95 L235 160 L270 130 L340 200 L400 120 L470 175 L520 140 L520 300 L0 300Z" fill="#ffa58c"/>
    <path d="M180 95 L205 125 L190 120 L178 132 L165 115Z" fill="url(#m1)"/>
    <path d="M400 120 L425 148 L410 142 L398 152 L386 138Z" fill="url(#m1)"/>
    <path d="M0 250 C120 225 240 240 330 230 C420 222 480 235 520 228 L520 300 L0 300Z" fill="url(#st)"/>
-   <path d="M0 272 C140 258 300 270 520 255 L520 300 L0 300Z" fill="#78a96d"/>
-   <g fill="#0d2530">
+   <path d="M0 272 C140 258 300 270 520 255 L520 300 L0 300Z" fill="#22b8a7"/>
+   <g fill="#2a1e3f">
     <circle cx="118" cy="214" r="9"/><path d="M106 252 q12-34 24 0z"/>
     <circle cx="140" cy="228" r="6"/><path d="M132 254 q8-22 16 0z"/>
-    <path d="M124 232 l12 6" stroke="#0d2530" stroke-width="4" stroke-linecap="round"/>
+    <path d="M124 232 l12 6" stroke="#2a1e3f" stroke-width="4" stroke-linecap="round"/>
     <circle cx="92" cy="222" r="7"/><path d="M82 256 q10-30 20 0z"/>
-    <rect x="76" y="230" width="9" height="14" rx="3" fill="#e3120b"/>
-    <path d="M100 236 l10-4" stroke="#0d2530" stroke-width="4" stroke-linecap="round"/>
+    <rect x="76" y="230" width="9" height="14" rx="3" fill="#ffc23c"/>
+    <path d="M100 236 l10-4" stroke="#2a1e3f" stroke-width="4" stroke-linecap="round"/>
    </g>
   </svg>
  </div>
