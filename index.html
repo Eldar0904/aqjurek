@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ақжүрек — бала күтушілер</title>
+<meta name="claude:search" content="Aqjurek (Ақжүрек), a shared directory that lists only nannies working in Kazakhstan, in Kazakh and Russian with a language switch. Families filter profiles by city, language, child's age from babies to primary schoolers, help needed such as school pickup or homework, schedule and hourly rate in tenge, then contact a nanny by phone, WhatsApp or Telegram. Nannies sign in and publish or edit their own profile card. Looks like a bright sky-blue and gold job board with a steppe-and-mountains header.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#071a22);--ink:light-dark(#0d2530,#e9f6fa);--mute:light-dark(#4b6470,#9fbdc8);
+--sky:light-dark(#00a3c4,#0a5f74);--gold:#fec50c;--goldink:#3a2c00;
+--card:light-dark(#f1fafc,#0d2a35);--line:light-dark(#cfe7ee,#1d4352);--field:light-dark(#ffffff,#0a222c);--err:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Montserrat,Manrope,sans-serif;line-height:1.05;margin:0}
+button,select,input,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 18px;font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pri{background:var(--gold);color:var(--goldink)}
+.sec{background:transparent;color:inherit;border:2px solid currentColor}
+.ghost{background:transparent;color:var(--mute);padding:0 10px}
+
+header.band{background:var(--sky);color:#fff;position:relative;overflow:hidden;padding-bottom:0}
+.lng{display:flex;justify-content:flex-end;gap:4px;max-width:1240px;margin:0 auto 12px}
+.lng button{background:transparent;color:#fff;border:2px solid #ffffff80;min-width:56px;padding:0 12px}
+.lng button[aria-pressed=true]{background:#fff;color:#006f86;border-color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(30px,4.6vw,50px);color:#fff}
+.brand{display:flex;align-items:center;gap:14px}.hero .brand svg{flex:none;width:1.25em;height:1.25em;border-radius:.28em;box-shadow:0 0 0 2px #ffffff55}
+.hero p{max-width:34em;font-size:17px;margin:14px 0 22px;color:#eafaff}
+.acts{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:clamp(24px,4vw,48px)}
+.hero .sec{color:#fff}
+.hero svg{width:100%;height:auto;display:block}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:18px;color:#fff}
+.stats b{display:block;font:700 30px/1 Montserrat,sans-serif}
+.stats span{font-size:14px;color:#dff6fb}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero svg{max-height:170px}}
+
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;align-items:end;margin-bottom:22px}
+label{display:block;font-size:14px;font-weight:700;color:var(--mute);margin-bottom:4px}
+select,input[type=text],input[type=tel],input[type=number],input[type=search],textarea{width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.bar h2{font-size:clamp(22px,3vw,30px)}
+#count{color:var(--mute)}
+
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;gap:12px;align-items:center}
+.av{flex:none;width:52px;height:52px;border-radius:50%;background:var(--gold);color:var(--goldink);display:grid;place-items:center;font:700 20px Montserrat,sans-serif}
+.card h3{font-size:19px}
+.where{color:var(--mute);font-size:14px}
+.rate{margin-left:auto;text-align:right;font:700 18px/1.1 Montserrat,sans-serif;white-space:nowrap}
+.rate small{display:block;font:500 13px Manrope,sans-serif;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.tags li{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.tags li.l{background:var(--sky);color:#fff;border-color:transparent}
+.about{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
+.contact a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--sky);color:#fff;font-weight:700;text-decoration:none}
+.contact .num{align-self:center;font-weight:700;margin-right:auto}
+.meta{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.mine{border-color:var(--gold)}
+.empty{grid-column:1/-1;text-align:center;padding:48px 16px;border:2px dashed var(--line);border-radius:18px}
+.empty h3{font-size:22px;margin-bottom:8px}
+.empty p{max-width:32em;margin:0 auto 18px;color:var(--mute)}
+#note{font-size:14px;color:var(--mute);margin-top:18px}
+footer.band{background:var(--sky);color:#eafaff;font-size:14px}
+footer p{margin:0 0 6px;max-width:70ch}
+
+dialog{width:min(640px,calc(100% - 24px));max-height:calc(100% - 24px);border:0;border-radius:20px;padding:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#04161dcc}
+form{padding:22px}
+form h2{font-size:24px;margin-bottom:6px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.f{margin-top:14px}
+fieldset{border:0;padding:0;margin:14px 0 0}
+legend{font-size:14px;font-weight:700;color:var(--mute);margin-bottom:4px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:12px;color:var(--ink);font-weight:500;cursor:pointer}
+.chips input{width:18px;height:18px;accent-color:var(--sky)}
+.chips label:has(input:checked){border-color:var(--sky);background:var(--card)}
+.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
+.errs{color:var(--err);font-weight:700;margin:12px 0 0}
+.fbtn{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:20px}
+#del{margin-right:auto;color:var(--err)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;display:none;max-width:calc(100% - 32px)}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="lng" role="group" aria-label="Тіл / Язык">
+  <button type="button" data-lang="kk" lang="kk" aria-pressed="true">Қаз</button>
+  <button type="button" data-lang="ru" lang="ru" aria-pressed="false">Рус</button>
+ </div>
+ <div class="wrap hero">
+  <div>
+   <h1 class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#00a3c4"/><circle cx="80" cy="20" r="8.5" fill="#fec50c"/><g transform="translate(14 16) scale(.72)"><path d="M50 86 C31 71 12 57 12 38 C12 24 22 15 32 15 C42 15 48 23 48 32 C48 40 41 45 35 41 C30 38 31 31 36 30" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 86 C31 71 12 57 12 38 C12 24 22 15 32 15 C42 15 48 23 48 32 C48 40 41 45 35 41 C30 38 31 31 36 30" transform="translate(100 0) scale(-1 1)" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span data-t="h1">Ақжүрек</span></h1>
+   <p data-t="lead">Тек Қазақстанда жұмыс істейтін бала күтушілер: сәбилерден бастауыш сынып оқушыларына дейін. Қала, тіл, баланың жасы және қажет көмек бойынша іріктеп, күтушімен тікелей байланысыңыз.</p>
+   <div class="stats" id="stats"></div>
+   <div class="acts">
+    <button class="pri" id="addBtn" type="button" data-t="add">Мен бала күтушімін: анкета қосу</button>
+    <button class="sec" type="button" id="findBtn" data-t="find">Күтуші табу</button>
+   </div>
+  </div>
+  <svg viewBox="0 0 520 300" role="img" id="art" aria-label="Тау мен дала үстінде күтуші мен екі бала">
+   <defs>
+    <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9fbff"/><stop offset="1" stop-color="#9fe2ef"/></linearGradient>
+    <linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3dcae"/><stop offset="1" stop-color="#9cc48c"/></linearGradient>
+   </defs>
+   <g fill="#fec50c" opacity=".35">
+    <path d="M330 120 l-6-70 12 0z"/><path d="M330 120 l46-52 8 9z"/><path d="M330 120 l68-4 0 12z"/><path d="M330 120 l-46-52 -8 9z"/><path d="M330 120 l-68-4 0 12z"/>
+   </g>
+   <circle cx="330" cy="120" r="48" fill="#fec50c"/>
+   <path d="M0 230 L70 150 L110 185 L180 95 L235 160 L270 130 L340 200 L400 120 L470 175 L520 140 L520 300 L0 300Z" fill="#7fd6e8"/>
+   <path d="M180 95 L205 125 L190 120 L178 132 L165 115Z" fill="url(#m1)"/>
+   <path d="M400 120 L425 148 L410 142 L398 152 L386 138Z" fill="url(#m1)"/>
+   <path d="M0 250 C120 225 240 240 330 230 C420 222 480 235 520 228 L520 300 L0 300Z" fill="url(#st)"/>
+   <path d="M0 272 C140 258 300 270 520 255 L520 300 L0 300Z" fill="#78a96d"/>
+   <g fill="#0d2530">
+    <circle cx="118" cy="214" r="9"/><path d="M106 252 q12-34 24 0z"/>
+    <circle cx="140" cy="228" r="6"/><path d="M132 254 q8-22 16 0z"/>
+    <path d="M124 232 l12 6" stroke="#0d2530" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="92" cy="222" r="7"/><path d="M82 256 q10-30 20 0z"/>
+    <rect x="76" y="230" width="9" height="14" rx="3" fill="#e3120b"/>
+    <path d="M100 236 l10-4" stroke="#0d2530" stroke-width="4" stroke-linecap="round"/>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<main class="band" id="find">
+ <div class="wrap">
+  <div class="filters" role="search">
+   <div><label for="q" data-t="search">Іздеу</label><input type="search" id="q" data-tp="searchPh" placeholder="Аты, аудан, дағды"></div>
+   <div><label for="fCity" data-t="city">Қала</label><select id="fCity"></select></div>
+   <div><label for="fLang" data-t="lang">Тіл</label><select id="fLang"></select></div>
+   <div><label for="fAge" data-t="age">Баланың жасы</label><select id="fAge"></select></div>
+   <div><label for="fTask" data-t="task">Қызмет</label><select id="fTask"></select></div>
+   <div><label for="fAvail" data-t="sched">Кесте</label><select id="fAvail"></select></div>
+   <div><label for="fMax" data-t="max">Ең жоғары баға, ₸/сағ</label><input type="number" id="fMax" min="0" step="500" inputmode="numeric" data-tp="any" placeholder="Кез келген"></div>
+   <div><label for="fSort" data-t="sort">Сұрыптау</label><select id="fSort"></select></div>
+  </div>
+  <div class="bar"><h2 data-t="profiles">Анкеталар</h2><span id="count"></span></div>
+  <div id="list" aria-live="polite"></div>
+  <p id="note" data-t="note">Отбасыларға: күтушімен міндетті түрде жеке кездесіп, жеке куәлігі мен ұсынымдарын сұрап, оларды тексеріңіз. Бұл каталог күтушілерді тексермейді.</p>
+ </div>
+</main>
+
+<footer class="band"><div class="wrap">
+ <p data-t="foot1">Мұнда тек Қазақстанда жұмыс істейтін бала күтушілер тіркеле алады: анкетада Қазақстан қаласы мен қазақстандық ұялы нөмір (+7 7xx) болуы керек.</p>
+ <p data-t="foot2">Әр күтуші өз анкетасын өзі толтырады және оны кез келген уақытта өшіре алады. Телефон нөмірлерін бұл бетті ашқан әркім көреді.</p>
+</div></footer>
+
+<dialog id="dlg">
+ <form id="frm" novalidate>
+  <h2 id="fTitle">Сіздің анкетаңыз</h2>
+  <p class="hint" data-t="hint">Жұлдызшамен белгіленген өрістерді толтыру міндетті. Анкетаны кейін өзгертуге немесе өшіруге болады.</p>
+  <div class="g2">
+   <div class="f"><label for="iName" data-t="iName">Аты-жөні *</label><input type="text" id="iName" maxlength="60" autocomplete="name"></div>
+   <div class="f"><label for="iCity" data-t="iCity">Қала *</label><select id="iCity"></select></div>
+   <div class="f"><label for="iDist" data-t="iDist">Аудан немесе шағын аудан</label><input type="text" id="iDist" maxlength="60" data-tp="iDistPh" placeholder="мысалы, Бостандық, Есіл"></div>
+   <div class="f"><label for="iExp" data-t="iExp">Тәжірибе, жыл *</label><input type="number" id="iExp" min="0" max="50" inputmode="numeric"></div>
+   <div class="f"><label for="iRate" data-t="iRate">Баға, ₸ сағатына *</label><input type="number" id="iRate" min="500" max="50000" step="100" inputmode="numeric"></div>
+   <div class="f"><label for="iPhone" data-t="iPhone">Телефон / WhatsApp *</label><input type="tel" id="iPhone" placeholder="+7 701 000 00 00" autocomplete="tel"></div>
+   <div class="f"><label for="iTg" data-t="iTg">Telegram логині</label><input type="text" id="iTg" maxlength="33" placeholder="@username"></div>
+  </div>
+  <fieldset><legend data-t="iLangs">Тілдер *</legend><div class="chips" id="iLangs"></div></fieldset>
+  <fieldset><legend data-t="iAges">Қай жастағы балаларға қарайсыз *</legend><div class="chips" id="iAges"></div></fieldset>
+  <fieldset><legend data-t="iTasks">Немен көмектесесіз</legend><div class="chips" id="iTasks"></div></fieldset>
+  <fieldset><legend data-t="iAvail">Кесте *</legend><div class="chips" id="iAvail"></div></fieldset>
+  <div class="f"><label for="iAbout" data-t="iAbout">Өзіңіз туралы</label><textarea id="iAbout" maxlength="600" data-tp="iAboutPh" placeholder="Білімі, алғашқы көмек, мектептен кейінгі күн қалай өтеді…"></textarea></div>
+  <p class="errs" id="errs" role="alert"></p>
+  <div class="fbtn">
+   <button type="button" class="ghost" id="del" hidden>Анкетаны өшіру</button>
+   <button type="button" class="ghost" id="cancel" data-t="cancel">Бас тарту</button>
+   <button type="submit" class="pri" id="save">Жариялау</button>
+  </div>
+ </form>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const T={
+kk:{h1:'Ақжүрек',lead:'Тек Қазақстанда жұмыс істейтін бала күтушілер: сәбилерден бастауыш сынып оқушыларына дейін. Қала, тіл, баланың жасы және қажет көмек бойынша іріктеп, күтушімен тікелей байланысыңыз.',
+add:'Мен бала күтушімін: анкета қосу',find:'Күтуші табу',art:'Тау мен дала үстінде күтуші мен екі бала',
+search:'Іздеу',searchPh:'Аты, аудан, дағды',city:'Қала',lang:'Тіл',age:'Баланың жасы',sched:'Кесте',max:'Ең жоғары баға, ₸/сағ',any:'Кез келген',sort:'Сұрыптау',
+allCities:'Барлық қалалар',anyLang:'Кез келген тіл',anyAge:'Кез келген жас',anySched:'Кез келген кесте',task:'Қызмет',anyTask:'Кез келген қызмет',iTasks:'Немен көмектесесіз',
+sNew:'Жуырда жаңартылғандар',sCheap:'Алдымен арзандары',sExp:'Тәжірибесі көбірек',
+profiles:'Анкеталар',loading:'Жүктелуде…',slow:'Әлі жүктелуде… байланысты тексеріңіз.',
+count:(n,t)=>`${t} анкетаның ${n} көрсетілді`,
+stN:n=>'күтуші',stC:n=>'қала',stM:'сағаттық баға медианасы',
+note:'Отбасыларға: күтушімен міндетті түрде жеке кездесіп, жеке куәлігі мен ұсынымдарын сұрап, оларды тексеріңіз. Бұл каталог күтушілерді тексермейді.',
+foot1:'Мұнда тек Қазақстанда жұмыс істейтін бала күтушілер тіркеле алады: анкетада Қазақстан қаласы мен қазақстандық ұялы нөмір (+7 7xx) болуы керек.',
+foot2:'Әр күтуші өз анкетасын өзі толтырады және оны кез келген уақытта өшіре алады. Телефон нөмірлерін бұл бетті ашқан әркім көреді.',
+fNew:'Сіздің анкетаңыз',fEdit:'Анкетаны өңдеу',hint:'Жұлдызшамен белгіленген өрістерді толтыру міндетті. Анкетаны кейін өзгертуге немесе өшіруге болады.',
+iName:'Аты-жөні *',iCity:'Қала *',chooseCity:'Қаланы таңдаңыз',iDist:'Аудан немесе шағын аудан',iDistPh:'мысалы, Бостандық, Есіл',iExp:'Тәжірибе, жыл *',iRate:'Баға, ₸ сағатына *',iPhone:'Телефон / WhatsApp *',iTg:'Telegram логині',
+iLangs:'Тілдер *',iAges:'Қай жастағы балаларға қарайсыз *',iAvail:'Кесте *',iAbout:'Өзіңіз туралы',iAboutPh:'Білімі, алғашқы көмек, мектептен кейінгі күн қалай өтеді…',
+del:'Анкетаны өшіру',delArm:'Өшіру үшін тағы басыңыз',cancel:'Бас тарту',publish:'Жариялау',saveCh:'Сақтау',
+errPre:'Мына өрістерді тексеріңіз: ',eName:'аты-жөні',eCity:'Қазақстан қаласы',eExp:'тәжірибе (0–50 жыл)',eRate:'баға 500-ден 50 000 ₸-ге дейін',ePhone:'қазақстандық ұялы нөмір +7 7xx xxx xx xx',eTg:'Telegram логині (5–32 латын әрпі, сан немесе _)',eLang:'кемінде бір тіл',eAge:'кемінде бір жас тобы',eAvail:'кемінде бір кесте',
+saveErr:'Сақталмады. Бұл бетке жазуға рұқсатыңыз болмауы мүмкін: бет иесінен сізге Contributor ретінде қол жеткізу беруін сұраңыз.',
+delErr:'Өшірілмеді. Қайталап көріңіз.',tLive:'Анкетаңыз жарияланды.',tGone:'Анкетаңыз өшірілді.',tSign:'Анкета қосу үшін Claude-қа кіріңіз.',tRm:'Анкета өшірілді.',tRmErr:'Өшіру мүмкін болмады.',
+exp:n=>`${n} жыл тәжірибе`,perH:'сағатына',upd:'Жаңартылды',editMine:'Анкетамды өңдеу',rm:'Анкетаны жою',
+e0h:'Әзірге бірде-бір күтуші жоқ',e0p:'Бірінші болыңыз. Қалаңызды, тілдеріңізді, қай жастағы балаларға қарайтыныңызды және сағаттық бағаңызды көрсетіңіз. Отбасылар анкетаңызды осы жерден көріп, сізбен тікелей хабарласады.',e0b:'Анкета қосу',
+e1h:'Сүзгілерге сай күтуші табылмады',e1p:'Басқа қаланы немесе жоғарырақ бағаны таңдап көріңіз.',e1b:'Сүзгілерді тазалау',
+e2h:'Анкеталар жүктелмеді',e2p:'Анкеталарды көру және қосу үшін бұл бетті claude.ai-да аккаунтыңызға кіріп ашыңыз.',e3p:'Бетті қайта жүктеп көріңіз.',locale:'kk-KZ'},
+ru:{h1:'Ақжүрек',lead:'Только няни, которые работают в Казахстане: для младенцев, дошкольников и младших школьников. Выберите город, язык, возраст ребёнка и нужную помощь и свяжитесь с няней напрямую.',
+add:'Я няня: добавить анкету',find:'Найти няню',art:'Няня с двумя детьми на фоне гор и степи',
+search:'Поиск',searchPh:'Имя, район, навыки',city:'Город',lang:'Язык',age:'Возраст ребёнка',sched:'График',max:'Макс. ставка, ₸/час',any:'Любая',sort:'Сортировка',
+allCities:'Все города',anyLang:'Любой язык',anyAge:'Любой возраст',anySched:'Любой график',task:'Услуга',anyTask:'Любая услуга',iTasks:'Чем помогаете',
+sNew:'Недавно обновлённые',sCheap:'Сначала дешевле',sExp:'Больше опыта',
+profiles:'Анкеты',loading:'Загрузка…',slow:'Всё ещё загружается… проверьте подключение.',
+count:(n,t)=>`Показано ${n} из ${t}`,
+stN:n=>pl(n,'няня','няни','нянь'),stC:n=>pl(n,'город','города','городов'),stM:'медианная ставка в час',
+note:'Родителям: обязательно встретьтесь с няней лично, попросите удостоверение личности и рекомендации и проверьте их. Каталог не проверяет нянь.',
+foot1:'Здесь могут разместиться только няни, работающие в Казахстане: в анкете нужны город Казахстана и казахстанский мобильный номер (+7 7xx).',
+foot2:'Каждая няня сама заполняет свою анкету и может удалить её в любой момент. Номера телефонов видны всем, кто открывает эту страницу.',
+fNew:'Ваша анкета',fEdit:'Редактировать анкету',hint:'Поля со звёздочкой обязательны. Анкету можно изменить или удалить позже.',
+iName:'Имя *',iCity:'Город *',chooseCity:'Выберите город',iDist:'Район или микрорайон',iDistPh:'например, Бостандыкский, Есиль',iExp:'Опыт, лет *',iRate:'Ставка, ₸ в час *',iPhone:'Телефон / WhatsApp *',iTg:'Имя пользователя в Telegram',
+iLangs:'Языки *',iAges:'Возраст детей *',iAvail:'График *',iAbout:'О себе',iAboutPh:'Образование, первая помощь, как проходит день после школы…',
+del:'Удалить анкету',delArm:'Нажмите ещё раз, чтобы удалить',cancel:'Отмена',publish:'Опубликовать',saveCh:'Сохранить',
+errPre:'Проверьте поля: ',eName:'имя',eCity:'город Казахстана',eExp:'опыт (0–50 лет)',eRate:'ставка от 500 до 50 000 ₸',ePhone:'казахстанский мобильный номер +7 7xx xxx xx xx',eTg:'имя в Telegram (5–32 латинские буквы, цифры или _)',eLang:'хотя бы один язык',eAge:'хотя бы одна возрастная группа',eAvail:'хотя бы один график',
+saveErr:'Не удалось сохранить. Возможно, у вас нет прав на публикацию: попросите владельца страницы открыть вам доступ как Contributor.',
+delErr:'Не удалось удалить. Попробуйте ещё раз.',tLive:'Ваша анкета опубликована.',tGone:'Ваша анкета удалена.',tSign:'Войдите в Claude, чтобы добавить анкету.',tRm:'Анкета удалена.',tRmErr:'Не удалось удалить анкету.',
+exp:n=>`опыт ${n} ${pl(n,'год','года','лет')}`,perH:'в час',upd:'Обновлено',editMine:'Редактировать анкету',rm:'Удалить анкету',
+e0h:'Пока нет ни одной няни',e0p:'Станьте первой. Укажите город, языки, возраст детей и ставку в час. Родители увидят вашу анкету здесь и свяжутся с вами напрямую.',e0b:'Добавить анкету',
+e1h:'Под эти фильтры никто не подходит',e1p:'Попробуйте другой город или ставку повыше.',e1b:'Сбросить фильтры',
+e2h:'Анкеты не загрузились',e2p:'Откройте эту страницу на claude.ai, войдя в аккаунт, чтобы видеть и добавлять анкеты.',e3p:'Перезагрузите страницу.',locale:'ru-RU'}};
+function pl(n,a,b,c){n=Math.abs(n)%100;const d=n%10;return n>10&&n<20?c:d===1?a:d>1&&d<5?b:c}
+
+// stored values stay as these keys; only labels are translated
+const CITIES=[['Almaty','Алматы','Алматы'],['Astana','Астана','Астана'],['Shymkent','Шымкент','Шымкент'],['Aktau','Ақтау','Актау'],['Aktobe','Ақтөбе','Актобе'],['Atyrau','Атырау','Атырау'],['Ekibastuz','Екібастұз','Экибастуз'],['Karaganda','Қарағанды','Караганда'],['Kokshetau','Көкшетау','Кокшетау'],['Konaev','Қонаев','Конаев'],['Kostanay','Қостанай','Костанай'],['Kyzylorda','Қызылорда','Кызылорда'],['Oral','Орал','Уральск'],['Oskemen','Өскемен','Усть-Каменогорск'],['Pavlodar','Павлодар','Павлодар'],['Petropavl','Петропавл','Петропавловск'],['Semey','Семей','Семей'],['Taldykorgan','Талдықорған','Талдыкорган'],['Taraz','Тараз','Тараз'],['Turkistan','Түркістан','Туркестан'],['Zhezkazgan','Жезқазған','Жезказган'],['Other town in Kazakhstan','Қазақстанның басқа қаласы','Другой город Казахстана']];
+const LANGS=[['Kazakh','Қазақ тілі','Казахский'],['Russian','Орыс тілі','Русский'],['English','Ағылшын тілі','Английский'],['Uzbek','Өзбек тілі','Узбекский'],['Uyghur','Ұйғыр тілі','Уйгурский'],['Turkish','Түрік тілі','Турецкий'],['Chinese','Қытай тілі','Китайский'],['German','Неміс тілі','Немецкий'],['Korean','Корей тілі','Корейский']];
+const AGES=[['inf','Сәбилер 0–1','Младенцы 0–1'],['tod','Бүлдіршіндер 1–3','Малыши 1–3'],['pre','Мектеп жасына дейінгі 3–5','Дошкольники 3–5'],['sch','Бастауыш сынып, 1–4 сынып','Младшие школьники, 1–4 класс'],['sch2','5-сынып және одан жоғары','5 класс и старше']];
+const TASKS=[['pick','Мектептен алып келу','Забрать из школы и отвести'],['home','Үй тапсырмасына көмек','Помощь с домашним заданием'],['club','Үйірмелер мен секцияларға апару','Возить на кружки и секции'],['walk','Серуен','Прогулки'],['cook','Тамақ әзірлеу','Приготовление еды'],['dev','Дамытушы сабақтар','Развивающие занятия'],['lng','Тіл сабақтары','Занятия языком'],['sick','Ауырған балаға күтім','Уход во время болезни']];
+const AVAIL=[['full','Толық күн','Полный день'],['part','Толық емес күн','Неполный день'],['live','Отбасымен бірге тұрып','С проживанием'],['eve','Кешкі уақыт және демалыс','Вечера и выходные'],['occ','Бір реттік','Разово']];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const opt=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;
+const fmt=n=>Number(n).toLocaleString('ru-RU');
+let L='kk';
+try{const s=localStorage.getItem('nkz-lang');L=s==='ru'||s==='kk'?s:(/^ru/i.test(navigator.language)?'ru':'kk')}catch(e){}
+const t=k=>T[L][k];
+const lab=(arr,k)=>{const a=arr.find(x=>x[0]===k);return a?(L==='kk'?a[1]:a[2]):k};
+
+const fIds=['q','fCity','fLang','fAge','fTask','fAvail','fMax','fSort'];
+let rows=[],me=null,db=null,isOwner=false,loaded=false,failed='';
+
+function fillSelects(){
+ const keep={};['fCity','fLang','fAge','fTask','fAvail','fSort','iCity'].forEach(i=>keep[i]=$(i).value);
+ const o=(arr)=>arr.map(a=>opt(a[0],L==='kk'?a[1]:a[2])).join('');
+ $('fCity').innerHTML=opt('',t('allCities'))+o(CITIES);
+ $('fLang').innerHTML=opt('',t('anyLang'))+o(LANGS);
+ $('fAge').innerHTML=opt('',t('anyAge'))+o(AGES);
+ $('fTask').innerHTML=opt('',t('anyTask'))+o(TASKS);
+ $('fAvail').innerHTML=opt('',t('anySched'))+o(AVAIL);
+ $('fSort').innerHTML=opt('new',t('sNew'))+opt('cheap',t('sCheap'))+opt('exp',t('sExp'));
+ $('iCity').innerHTML=opt('',t('chooseCity'))+o(CITIES);
+ for(const i in keep)$(i).value=keep[i]||(i==='fSort'?'new':'');
+ const chips=(id,arr,name)=>{const on=new Set([...document.querySelectorAll(`input[name=${name}]:checked`)].map(c=>c.value));$(id).innerHTML=arr.map(a=>`<label><input type="checkbox" name="${name}" value="${esc(a[0])}"${on.has(a[0])?' checked':''}>${esc(L==='kk'?a[1]:a[2])}</label>`).join('')};
+ chips('iLangs',LANGS,'lang');chips('iAges',AGES,'age');chips('iAvail',AVAIL,'avail');chips('iTasks',TASKS,'task');
+}
+function applyLang(){
+ document.documentElement.lang=L;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
+ $('art').setAttribute('aria-label',t('art'));
+ $('del').textContent=t('del');
+ fillSelects();setFormTitle();render();
+}
+function setFormTitle(){const has=me&&rows.some(r=>r.id===me);$('fTitle').textContent=t(has?'fEdit':'fNew');$('save').textContent=t(has?'saveCh':'publish')}
+
+try{const s=JSON.parse(localStorage.getItem('nkz-filters')||'{}');fillSelects();fIds.forEach(i=>{if(s[i]!=null)$(i).value=s[i]})}catch(e){}
+
+function normPhone(s){let d=String(s).replace(/\D/g,'');if(d.length===11&&(d[0]==='8'||d[0]==='7'))d=d.slice(1);if(!/^7\d{9}$/.test(d))return null;return '+7 '+d.slice(0,3)+' '+d.slice(3,6)+' '+d.slice(6,8)+' '+d.slice(8)}
+function normTg(s){s=String(s||'').trim().replace(/^@/,'').replace(/^https?:\/\/t\.me\//,'');if(!s)return '';return /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(s)?s:null}
+
+function stats(){
+ const cities=new Set(rows.map(r=>r.city));
+ const rates=rows.map(r=>+r.rate).filter(Boolean).sort((a,b)=>a-b);
+ const med=rates.length?rates[Math.floor(rates.length/2)]:null;
+ $('stats').innerHTML=rows.length?[[rows.length,t('stN')(rows.length)],[cities.size,t('stC')(cities.size)],[med?fmt(med)+' ₸':'—',t('stM')]].map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join(''):'';
+}
+const empty=(h,p,btn)=>`<div class="empty"><h3>${esc(t(h))}</h3><p>${esc(t(p))}</p>${btn||''}</div>`;
+
+function render(){
+ const v={};fIds.forEach(i=>v[i]=$(i).value);
+ try{localStorage.setItem('nkz-filters',JSON.stringify(v))}catch(e){}
+ if(failed){$('count').textContent='';$('list').innerHTML=empty('e2h',failed);return}
+ if(!loaded){$('count').textContent=t('loading');return}
+ const q=v.q.trim().toLowerCase(),max=+v.fMax||0;
+ let r=rows.filter(n=>(!v.fCity||n.city===v.fCity)&&(!v.fLang||(n.langs||[]).includes(v.fLang))&&(!v.fAge||(n.ages||[]).includes(v.fAge))&&(!v.fTask||(n.tasks||[]).includes(v.fTask))&&(!v.fAvail||(n.avail||[]).includes(v.fAvail))&&(!max||+n.rate<=max)&&(!q||[n.name,n.district,n.about,n.city,lab(CITIES,n.city),...(n.tasks||[]).map(k=>lab(TASKS,k))].join(' ').toLowerCase().includes(q)));
+ r.sort(v.fSort==='cheap'?(a,b)=>a.rate-b.rate:v.fSort==='exp'?(a,b)=>b.exp-a.exp:(a,b)=>(b.updated||0)-(a.updated||0));
+ $('count').textContent=rows.length?t('count')(r.length,rows.length):'';
+ stats();
+ if(!rows.length){$('list').innerHTML=empty('e0h','e0p',`<button class="pri" type="button" data-add>${esc(t('e0b'))}</button>`);return}
+ if(!r.length){$('list').innerHTML=empty('e1h','e1p',`<button class="sec" type="button" data-clear>${esc(t('e1b'))}</button>`);return}
+ $('list').innerHTML=r.map(n=>{
+  const mine=me&&n.id===me;
+  const digits=String(n.phone||'').replace(/\D/g,'');
+  const tg=n.tg&&/^[A-Za-z0-9_]+$/.test(n.tg)?n.tg:'';
+  let upd='';try{upd=n.updated?new Date(n.updated).toLocaleDateString(t('locale'),{day:'numeric',month:'short',year:'numeric'}):''}catch(e){}
+  return `<article class="card${mine?' mine':''}">
+   <div class="top"><div class="av" aria-hidden="true">${esc((n.name||'?').trim().charAt(0).toUpperCase())}</div>
+    <div><h3>${esc(n.name)}</h3><div class="where">${esc(lab(CITIES,n.city))}${n.district?', '+esc(n.district):''} · ${esc(t('exp')(+n.exp||0))}</div></div>
+    <div class="rate">${fmt(n.rate)} ₸<small>${esc(t('perH'))}</small></div></div>
+   <ul class="tags">${(n.langs||[]).map(l=>`<li class="l">${esc(lab(LANGS,l))}</li>`).join('')}${(n.ages||[]).map(a=>`<li>${esc(lab(AGES,a))}</li>`).join('')}${(n.tasks||[]).map(a=>`<li>${esc(lab(TASKS,a))}</li>`).join('')}${(n.avail||[]).map(a=>`<li>${esc(lab(AVAIL,a))}</li>`).join('')}</ul>
+   ${n.about?`<p class="about">${esc(n.about)}</p>`:''}
+   <div class="contact"><span class="num">${esc(n.phone)}</span>
+    ${/^77\d{9}$/.test(digits)?`<a href="https://wa.me/${esc(digits)}" target="_blank" rel="noopener">WhatsApp</a>`:''}
+    ${tg?`<a href="https://t.me/${esc(tg)}" target="_blank" rel="noopener">Telegram</a>`:''}</div>
+   <div class="meta"><span>${esc(t('upd'))} ${esc(upd)}</span>${mine?`<button class="ghost" type="button" data-edit>${esc(t('editMine'))}</button>`:isOwner?`<button class="ghost" type="button" data-rm="${esc(n.id)}">${esc(t('rm'))}</button>`:''}</div>
+  </article>`}).join('');
+}
+
+function toast(k){const e=$('toast');e.textContent=t(k);e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',3500)}
+
+function openForm(){
+ if(!db||!me){toast('tSign');return}
+ const n=rows.find(r=>r.id===me)||{};
+ $('iName').value=n.name||'';$('iCity').value=n.city||'';$('iDist').value=n.district||'';$('iExp').value=n.exp??'';$('iRate').value=n.rate||'';$('iPhone').value=n.phone||'';$('iTg').value=n.tg?'@'+n.tg:'';$('iAbout').value=n.about||'';
+ const set=(name,arr)=>document.querySelectorAll(`input[name=${name}]`).forEach(c=>c.checked=(arr||[]).includes(c.value));
+ set('lang',n.langs);set('age',n.ages);set('avail',n.avail);set('task',n.tasks);
+ $('del').hidden=!n.id;setFormTitle();$('errs').textContent='';$('dlg').showModal();
+}
+const checked=name=>[...document.querySelectorAll(`input[name=${name}]:checked`)].map(c=>c.value);
+
+$('frm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const errs=[];
+ const name=$('iName').value.trim(),city=$('iCity').value,exp=Math.round(+$('iExp').value),rate=Math.round(+$('iRate').value);
+ const phone=normPhone($('iPhone').value),tg=normTg($('iTg').value);
+ const langs=checked('lang'),ages=checked('age'),avail=checked('avail'),tasks=checked('task');
+ if(!name)errs.push('eName');
+ if(!CITIES.some(c=>c[0]===city))errs.push('eCity');
+ if($('iExp').value===''||exp<0||exp>50)errs.push('eExp');
+ if(!(rate>=500&&rate<=50000))errs.push('eRate');
+ if(!phone)errs.push('ePhone');
+ if(tg===null)errs.push('eTg');
+ if(!langs.length)errs.push('eLang');
+ if(!ages.length)errs.push('eAge');
+ if(!avail.length)errs.push('eAvail');
+ if(errs.length){$('errs').textContent=t('errPre')+errs.map(t).join('; ')+'.';return}
+ $('save').disabled=true;
+ try{
+  await db.doc('nannies/'+me).set({name,city,district:$('iDist').value.trim().slice(0,60),exp,rate,phone,tg:tg||'',langs,ages,avail,tasks,about:$('iAbout').value.trim().slice(0,600),updated:Date.now()});
+  $('dlg').close();toast('tLive');
+ }catch(err){$('errs').textContent=t('saveErr')}
+ $('save').disabled=false;
+});
+$('cancel').addEventListener('click',()=>$('dlg').close());
+let delArm=false;
+$('del').addEventListener('click',async()=>{
+ if(!delArm){delArm=true;$('del').textContent=t('delArm');setTimeout(()=>{delArm=false;$('del').textContent=t('del')},4000);return}
+ try{await db.doc('nannies/'+me).delete();$('dlg').close();toast('tGone')}catch(e){$('errs').textContent=t('delErr')}
+});
+
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.lang){L=b.dataset.lang;try{localStorage.setItem('nkz-lang',L)}catch(err){}applyLang()}
+ else if(b.id==='addBtn'||b.hasAttribute('data-add')||b.hasAttribute('data-edit'))openForm();
+ else if(b.id==='findBtn')$('find').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ else if(b.hasAttribute('data-clear')){fIds.forEach(i=>{if(i!=='fSort')$(i).value=''});render()}
+ else if(b.dataset.rm){
+  if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent=t('delArm');return}
+  try{await db.doc('nannies/'+b.dataset.rm).delete();toast('tRm')}catch(err){toast('tRmErr')}
+ }
+});
+fIds.forEach(i=>$(i).addEventListener('input',render));
+
+applyLang();
+
+(async()=>{
+ const timer=setTimeout(()=>{if(!loaded&&!failed)$('count').textContent=t('slow')},10000);
+ try{
+  db=await window.claude?.use?.('db');
+  const user=await window.claude?.use?.('user');
+  if(user){try{me=await user.id()}catch(e){}try{isOwner=(await user.isOwner())??false}catch(e){}}
+  if(!db){clearTimeout(timer);failed='e2p';render();return}
+  db.collection('nannies').onSnapshot(s=>{clearTimeout(timer);rows=s.docs.map(d=>({id:d.id,...d.data()}));loaded=true;failed='';setFormTitle();render()},()=>{clearTimeout(timer);failed='e3p';render()});
+ }catch(e){clearTimeout(timer)}
+})();
+}
+</script>
+</body>
+</html>
