@@ -1,9 +1,9 @@
 name: Deploy landing page to GitHub Pages
 
+# Manual only for now: GitHub Pages is not enabled for this repository, so the
+# site is served from the Eldar0904.github.io repository (public/aqjurek/).
+# Once Pages is on here, put back:  push: branches [main], paths ['docs/**']
 on:
-  push:
-    branches: [main]
-    paths: ['docs/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
